@@ -18,6 +18,5 @@ namespace RPGInventorySystem.Items
 
         public void Equip(Player player) => player.AddAttack(Damage);
         public void Unequip(Player player) => player.AddAttack(-Damage);
-        public void Accept(IItemVisitor visitor) => visitor.Visit(this);
     }
 }

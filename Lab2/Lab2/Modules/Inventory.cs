@@ -4,8 +4,8 @@ namespace RPGInventorySystem.Modules
 {
     public class Inventory
     {
-        private readonly List<IItem> _items = new List<IItem>();
-        public IReadOnlyList<IItem> Items => _items.AsReadOnly();
+        private List<IItem> _items = new List<IItem>();
+        public List<IItem> Items => new List<IItem>(_items); 
 
         public void AddItem(IItem item)
         {

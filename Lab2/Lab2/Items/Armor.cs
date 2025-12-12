@@ -23,6 +23,5 @@ namespace RPGInventorySystem.Items
         public void TakeDamage(int amount) => State.HandleDamage(this, amount);
         public void Equip(Player player) => State.Equip(this, player);
         public void Unequip(Player player) => State.Unequip(this, player);
-        public void Accept(IItemVisitor visitor) => visitor.Visit(this);
     }
 }

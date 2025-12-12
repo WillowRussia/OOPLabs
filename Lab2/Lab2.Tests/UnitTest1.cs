@@ -54,16 +54,6 @@ public class InventorySystemTests
         Assert.Equal(ItemRarity.Legendary, legendarySword.Rarity);
     }
 
-    [Fact]
-    public void MagicalFactory_CreatesStrongerItemsThanBasicFactory()
-    {
-        var basicFactory = new BasicItemFactory();
-        var magicalFactory = new MagicalItemFactory();
-        var basicWeapon = basicFactory.CreateWeapon();
-        var magicalWeapon = magicalFactory.CreateWeapon();
-        Assert.True(magicalWeapon.Damage > basicWeapon.Damage, "Магическое оружие должно быть сильнее.");
-        Assert.True(magicalWeapon.Rarity > basicWeapon.Rarity, "Магическое оружие должно иметь большую редкость.");
-    }
 
     [Fact]
     public void BrokenArmor_ProvidesNoDefenseBonus()

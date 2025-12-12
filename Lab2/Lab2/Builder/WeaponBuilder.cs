@@ -7,7 +7,7 @@ namespace RPGInventorySystem.Builders
     {
         private string _name;
         private int _damage;
-        private ItemRarity _rarity = ItemRarity.Common; // Редкость по умолчанию
+        private ItemRarity _rarity = ItemRarity.Common;
 
         public WeaponBuilder WithName(string name)
         {

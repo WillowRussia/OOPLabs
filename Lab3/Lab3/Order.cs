@@ -8,9 +8,9 @@ namespace FoodDeliveryService
     public class Order : ISubject
     {
         private readonly List<IObserver> _observers = new();
-        private readonly List<Dish> _dishes = new();
-
-        public IReadOnlyList<Dish> Dishes => _dishes.AsReadOnly();
+        private List<Dish> _dishes = new(); 
+        
+        public List<Dish> Dishes => new List<Dish>(_dishes);
         public IOrderStatus CurrentStatus { get; private set; }
         public IDeliveryCostStrategy DeliveryStrategy { get; set; }
         public ICostCalculator CostCalculator { get; set; }
@@ -24,7 +24,7 @@ namespace FoodDeliveryService
             CustomerId = customerId;
             DeliveryStrategy = deliveryStrategy ?? throw new ArgumentNullException(nameof(deliveryStrategy));
             CostCalculator = costCalculator ?? throw new ArgumentNullException(nameof(costCalculator));
-            CurrentStatus = new PendingState(this); // Начальное состояние
+            CurrentStatus = new PendingState(this);
         }
 
         public void AddDish(Dish dish)

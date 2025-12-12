@@ -49,7 +49,6 @@ namespace FoodDeliveryService.Builder
                 throw new InvalidOperationException("Нельзя создать заказ без блюд.");
             }
 
-            // Настройка калькулятора стоимости с помощью Декораторов
             ICostCalculator costCalculator = new BaseCostCalculator();
             if (_discount > 0)
             {

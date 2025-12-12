@@ -10,19 +10,15 @@ namespace RPGInventorySystem.App
     {
         static void Main(string[] args)
         {
-            // Создаём игрока и фабрики
             var player = new Player();
             var basicFactory = new BasicItemFactory();
-            var magicalFactory = new MagicalItemFactory();
 
-            // Создаём оружие через Builder
             var builder = new WeaponBuilder()
                 .WithName("Custom Blade")
                 .WithDamage(12)
                 .WithRarity(ItemRarity.Uncommon);
             var customWeapon = builder.Build();
 
-            // Добавляем предметы в инвентарь
             player.Inventory.AddItem(customWeapon);
             var basicArmor = basicFactory.CreateArmor();
             player.Inventory.AddItem(basicArmor);
@@ -34,13 +30,11 @@ namespace RPGInventorySystem.App
             Console.WriteLine(player.Inventory.DisplayInventory());
             Console.WriteLine();
 
-            // Экипируем оружие
             Console.WriteLine($"Экипируем {customWeapon.Name}...");
             customWeapon.Equip(player);
             Console.WriteLine($"Атака игрока: {player.Attack}");
             Console.WriteLine();
 
-            // Используем зелье
             player.Health = 60;
             Console.WriteLine($"Здоровье игрока до употребления зелья: {player.Health}");
             Console.WriteLine($"Используем {potion.Name}...");
@@ -50,12 +44,10 @@ namespace RPGInventorySystem.App
             Console.WriteLine(player.Inventory.DisplayInventory());
             Console.WriteLine();
 
-            // Улучшаем оружие через сервис улучшений
             var upgrader = new ItemUpgradeService();
             Console.WriteLine($"Улучшаем оружие {customWeapon.Name}...");
             var upgradedWeapon = upgrader.UpgradeWeapon(customWeapon, extraDamage: 8, newRarity: ItemRarity.Rare);
 
-            // Если оружие было экипировано — снимаем старое и экипируем новое
             customWeapon.Unequip(player);
             player.Inventory.RemoveItem(customWeapon);
             player.Inventory.AddItem(upgradedWeapon);
@@ -67,7 +59,6 @@ namespace RPGInventorySystem.App
             Console.WriteLine("Итоговый инвентарь:");
             Console.WriteLine(player.Inventory.DisplayInventory());
 
-            Console.WriteLine("Нажмите любую клавишу для выхода...");
             Console.ReadKey();
         }
     }

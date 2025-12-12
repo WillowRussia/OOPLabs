@@ -19,6 +19,5 @@ namespace RPGInventorySystem.Items
         }
 
         public void Use(Player player) => _useStrategy.Use(player, this);
-        public void Accept(IItemVisitor visitor) => visitor.Visit(this);
     }
 }
